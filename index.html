@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Набор на турнир PUBG (DUO)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg0: #0c0e12;
+      --bg1: #12161d;
+      --card: rgba(22, 28, 38, 0.92);
+      --stroke: rgba(255, 255, 255, 0.08);
+      --text: #f2f5fb;
+      --muted: #9aa6ba;
+      --accent: #ff9f1c;
+      --accent-dim: rgba(255, 159, 28, 0.18);
+      --ok: #3ddc97;
+      --danger: #ff5c7a;
+      --shadow: 0 24px 80px rgba(0, 0, 0, 0.55);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Manrope", system-ui, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(1200px 600px at 10% -10%, rgba(255, 159, 28, 0.12), transparent 55%),
+        radial-gradient(900px 500px at 100% 0%, rgba(61, 220, 151, 0.08), transparent 50%),
+        linear-gradient(165deg, var(--bg0), var(--bg1) 45%, #0a0c10);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px 40px;
+    }
+
+    .wrap {
+      width: min(520px, 100%);
+    }
+
+    header {
+      margin-bottom: 22px;
+      text-align: center;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #1a1208;
+      background: linear-gradient(90deg, #ffb347, var(--accent));
+      box-shadow: 0 8px 24px rgba(255, 159, 28, 0.35);
+    }
+
+    h1 {
+      margin: 14px 0 8px;
+      font-size: clamp(1.35rem, 1rem + 1.5vw, 1.75rem);
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .lead {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+      line-height: 1.55;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--stroke);
+      border-radius: 20px;
+      padding: 22px 22px 18px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(12px);
+    }
+
+    .field {
+      margin-bottom: 18px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #dfe6f5;
+      margin-bottom: 8px;
+    }
+
+    .field label span {
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .input-shell {
+      position: relative;
+    }
+
+    .input-shell::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 12px;
+      pointer-events: none;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.04);
+    }
+
+    input[type="text"] {
+      width: 100%;
+      padding: 13px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(10, 12, 18, 0.65);
+      color: var(--text);
+      font: inherit;
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+    }
+
+    input[type="text"]::placeholder {
+      color: #6b7588;
+    }
+
+    input[type="text"]:hover {
+      border-color: rgba(255, 255, 255, 0.16);
+    }
+
+    input[type="text"]:focus {
+      border-color: rgba(255, 159, 28, 0.55);
+      box-shadow: 0 0 0 3px var(--accent-dim);
+      background: rgba(10, 12, 18, 0.85);
+    }
+
+    .hint {
+      margin: 6px 0 0;
+      font-size: 0.78rem;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    button[type="submit"] {
+      width: 100%;
+      border: none;
+      border-radius: 14px;
+      padding: 14px 18px;
+      font: inherit;
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      color: #1a1208;
+      background: linear-gradient(135deg, #ffd27a, var(--accent) 55%, #ff7a18);
+      box-shadow: 0 14px 40px rgba(255, 159, 28, 0.35);
+      transition: transform 0.15s ease, filter 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    button[type="submit"]:hover:not(:disabled) {
+      transform: translateY(-1px);
+      filter: brightness(1.03);
+      box-shadow: 0 18px 48px rgba(255, 159, 28, 0.42);
+    }
+
+    button[type="submit"]:active:not(:disabled) {
+      transform: translateY(0);
+    }
+
+    button[type="submit"]:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    .secondary {
+      text-align: center;
+      font-size: 0.82rem;
+    }
+
+    .secondary a {
+      color: #b8c7e6;
+      text-decoration: none;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .secondary a:hover {
+      color: #fff;
+      border-bottom-color: rgba(255, 255, 255, 0.45);
+    }
+
+    .msg {
+      display: none;
+      margin-bottom: 14px;
+      padding: 11px 13px;
+      border-radius: 12px;
+      font-size: 0.86rem;
+      line-height: 1.45;
+    }
+
+    .msg.err {
+      display: block;
+      background: rgba(255, 92, 122, 0.12);
+      border: 1px solid rgba(255, 92, 122, 0.35);
+      color: #ffc7d1;
+    }
+
+    footer {
+      margin-top: 18px;
+      text-align: center;
+      font-size: 0.75rem;
+      color: #6f7a8f;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <span class="badge">PUBG · DUO</span>
+      <h1>Набор команд на турнир</h1>
+      <p class="lead">
+        Открыт набор команд для участия в турнире по PUBG (режим DUO). Заполните поля — ответ уйдёт в ту же
+        <a href="https://docs.google.com/forms/d/e/1FAIpQLSf1fSGXIZUru79HMVzUFEEh_i999PprjsVV9RXnMlR-W6sSUw/viewform" style="color:#c9d6f5;">Google-форму</a>, что и официальная заявка.
+      </p>
+    </header>
+
+    <div class="card">
+      <div id="formError" class="msg err" hidden></div>
+
+      <!-- POST на Google Forms (обходит CORS). entry.* — внутренние ID полей из HTML формы. -->
+      <form
+        id="signupForm"
+        action="https://docs.google.com/forms/d/e/1FAIpQLSf1fSGXIZUru79HMVzUFEEh_i999PprjsVV9RXnMlR-W6sSUw/formResponse"
+        method="POST"
+        target="_blank"
+        rel="noopener"
+      >
+        <input type="hidden" name="fvv" value="1" />
+        <input type="hidden" name="pageHistory" value="0" />
+
+        <div class="field">
+          <label for="team">Название команды</label>
+          <div class="input-shell">
+            <input
+              id="team"
+              name="entry.711944384"
+              type="text"
+              autocomplete="organization"
+              placeholder="Например: Team Phoenix"
+              maxlength="200"
+              required
+            />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="p1">Discord + Тг ник <span>(игрок 1)</span></label>
+          <div class="input-shell">
+            <input
+              id="p1"
+              name="entry.177653376"
+              type="text"
+              autocomplete="nickname"
+              placeholder="username#0000 · @telegram"
+              maxlength="500"
+              required
+            />
+          </div>
+          <p class="hint">Укажите ник в Discord и Telegram так, как вас можно найти.</p>
+        </div>
+
+        <div class="field">
+          <label for="p2">Discord + Тг ник <span>(игрок 2)</span></label>
+          <div class="input-shell">
+            <input
+              id="p2"
+              name="entry.952763784"
+              type="text"
+              autocomplete="nickname"
+              placeholder="username#0000 · @telegram"
+              maxlength="500"
+              required
+            />
+          </div>
+        </div>
+
+        <div class="actions">
+          <button type="submit" id="submitBtn">Отправить заявку</button>
+          <p class="secondary">
+            <a href="https://docs.google.com/forms/d/e/1FAIpQLSf1fSGXIZUru79HMVzUFEEh_i999PprjsVV9RXnMlR-W6sSUw/viewform">Открыть оригинальную форму</a>
+          </p>
+        </div>
+      </form>
+    </div>
+
+    <footer>
+      Не передавайте пароли и чувствительные данные через формы. Ответ обрабатывается Google Forms.
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      var form = document.getElementById("signupForm");
+      var err = document.getElementById("formError");
+      var btn = document.getElementById("submitBtn");
+
+      function showError(text) {
+        err.textContent = text;
+        err.hidden = false;
+      }
+
+      function clearError() {
+        err.textContent = "";
+        err.hidden = true;
+      }
+
+      form.addEventListener("submit", function () {
+        clearError();
+        btn.disabled = true;
+        window.setTimeout(function () {
+          btn.disabled = false;
+        }, 4000);
+      });
+    })();
+  </script>
+</body>
+</html>
